@@ -9,6 +9,49 @@ let pendingDraft = null;
 let activeCustomer = null;
 let isEditMode = false;
 
+// NEW: extra variables
+let lastHeard = "";
+let lastSavedId = null;
+
+// --- NEW helper functions ---
+function esc(name) { return name.replace(/'/g, "\\'"); }
+
+function daysPending(name) {
+  const list = (summaryData.entries || []).filter(
+    e => e.customer_name === name && e.entry_type === "UDHAAR" && e.status === "Pending"
+  );
+  if (!list.length) return null;
+  const oldest = Math.min(...list.map(e => new Date(e.created_at).getTime()));
+  return Math.max(0, Math.floor((Date.now() - oldest) / 86400000));
+}
+
+function daysChip(name) {
+  const d = daysPending(name);
+  if (d === null) return "";
+  const cls = d > 14 ? "d-late" : d > 7 ? "d-mid" : "d-ok";
+  return `<span class="days ${cls}">${d} din se baaki</span>`;
+}
+
+async function remindFromList(event, name) {
+  event.stopPropagation();
+  const res = await fetch(`/api/ledger/customers/${encodeURIComponent(name)}`);
+  const data = await res.json();
+  activeCustomer = data.customer;
+  draftWhatsAppReminder();
+}
+
+async function undoLastEntry() {
+  if (!lastSavedId) {
+    navigate("home");
+    showNotice("Undo sirf online entries ke liye hai.");
+    return;
+  }
+  await fetch(`/api/ledger/entries/${lastSavedId}`, { method: "DELETE" });
+  lastSavedId = null;
+  navigate("home");
+  showNotice("Entry undo ho gayi.");
+}
+
 // --- Speech Synthesis (TTS) ---
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -76,23 +119,48 @@ function renderAllViews() {
   document.getElementById("sExpenses").textContent = fmt(summaryData.expenses);
   document.getElementById("sPending").textContent = fmt(summaryData.pendingTotal);
 
+  // NEW: customers list with search, sorting, days chip and Remind button
+  const query = (document.getElementById("custSearch")?.value || "").toLowerCase();
+  const shown = summaryData.customers
+    .filter(c => c.name.toLowerCase().includes(query))
+    .sort((a, b) => b.pending_balance - a.pending_balance);
+
   const cList = document.getElementById("customersListView");
-  if (!summaryData.customers.length) {
-    cList.innerHTML = `<div class="empty-box">No customer udhaar accounts yet.<br>Record an Udhaar entry to see customers here.</div>`;
+  if (!shown.length) {
+    cList.innerHTML = `<div class="empty-box">No customers found.<br>Record an Udhaar entry to see customers here.</div>`;
   } else {
-    cList.innerHTML = summaryData.customers.map(c => `
-      <div class="list-card" onclick="openCustomerDetail('${c.name.replace(/'/g, "\\'")}')">
+    cList.innerHTML = shown.map(c => `
+      <div class="list-card" onclick="openCustomerDetail('${esc(c.name)}')">
         <div>
           <strong>${c.name}</strong>
           <small>${c.pending_balance > 0 ? "Pending balance" : "All cleared"}</small>
+          ${c.pending_balance > 0 ? daysChip(c.name) : ""}
         </div>
         <div style="text-align:right">
           <strong style="color:${c.pending_balance > 0 ? "var(--danger)" : "var(--green-dark)"}">${fmt(c.pending_balance)}</strong><br>
-          <span class="badge ${c.pending_balance > 0 ? "pending" : "paid"}">${c.pending_balance > 0 ? "Pending" : "Paid"}</span>
+          ${c.pending_balance > 0
+            ? `<button class="remind-btn" onclick="remindFromList(event, '${esc(c.name)}')">💬 Remind</button>`
+            : `<span class="badge paid">Paid</span>`}
         </div>
       </div>
     `).join("");
   }
+
+  // NEW: top 3 pending customers on Home
+  const top = [...summaryData.customers]
+    .filter(c => c.pending_balance > 0)
+    .sort((a, b) => b.pending_balance - a.pending_balance)
+    .slice(0, 3);
+  document.getElementById("topUdhaarList").innerHTML = top.length
+    ? top.map(c => `
+        <div class="list-card" onclick="openCustomerDetail('${esc(c.name)}')">
+          <div><strong>${c.name}</strong>${daysChip(c.name)}</div>
+          <div style="text-align:right">
+            <strong style="color:var(--danger)">${fmt(c.pending_balance)}</strong><br>
+            <button class="remind-btn" onclick="remindFromList(event, '${esc(c.name)}')">💬 Remind</button>
+          </div>
+        </div>`).join("")
+    : `<div class="empty-box">Abhi koi udhaar baaki nahi. 🎉</div>`;
 
   const hList = document.getElementById("historyListView");
   if (!summaryData.entries.length) {
@@ -117,8 +185,14 @@ function renderAllViews() {
 }
 
 // --- Confirm / Manual Entry Flow ---
-function openConfirmScreen(draft, startInEdit = false) {
+function openConfirmScreen(draft, startInEdit = false, heard) {
   pendingDraft = draft;
+
+  // NEW: show what the mic heard
+  if (heard !== undefined) lastHeard = heard;
+  document.getElementById("heardBox").style.display = lastHeard ? "block" : "none";
+  document.getElementById("heardText").textContent = `"${lastHeard}"`;
+
   isEditMode = startInEdit;
 
   document.getElementById("cCustomer").textContent = draft.customer_name || "Walk-in Customer";
@@ -155,7 +229,7 @@ function openManualEntry(defaultType = "SALE") {
     quantity: "1 unit",
     amount: "",
     payment_mode: defaultType === "UDHAAR" ? "Udhaar" : "Cash"
-  }, true);
+  }, true, "");
 }
 
 function toggleConfirmEdit() {
@@ -202,6 +276,9 @@ async function submitConfirmedEntry() {
     if (!res.ok) throw new Error("Save failed");
     const saved = await res.json();
 
+    // NEW: remember the id so Undo can delete it
+    lastSavedId = saved.id || null;
+
     const msg = saved.entry_type === "UDHAAR"
       ? `${saved.customer_name} ka ₹${saved.pending_balance} pending hai.`
       : saved.entry_type === "PAYMENT"
@@ -212,6 +289,7 @@ async function submitConfirmedEntry() {
     navigate("saved");
     speak(`Entry save ho gayi. ${msg}`);
   } catch {
+    lastSavedId = null; // NEW: offline entries cannot be undone
     const queue = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
     queue.push(payload);
     localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(queue));
@@ -291,7 +369,7 @@ function openRecordPayment() {
     quantity: "1",
     amount: activeCustomer.pending_balance || "",
     payment_mode: "Cash"
-  }, true);
+  }, true, "");
 }
 
 // --- Ask Anything & Daily Summary ---
@@ -325,6 +403,10 @@ function updateOfflineBadge() {
   const q = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
   const el = document.getElementById("offlineCount");
   if (el) el.textContent = q.length ? `(${q.length} pending)` : "";
+
+  // NEW: sync pill on Home
+  const pill = document.getElementById("syncPill");
+  if (pill) pill.textContent = q.length ? `⏳ ${q.length} sync pending` : "☁️ Sab saved";
 }
 
 async function syncOfflineQueue() {
@@ -445,7 +527,8 @@ async function stopVoiceFlow() {
       navigate("ask");
       askQuestion(data.transcript);
     } else if (data.parsed) {
-      openConfirmScreen(data.parsed, Boolean(data.parsed.missing_field));
+      // NEW: pass the transcript so the "Aapne kaha" box can show it
+      openConfirmScreen(data.parsed, Boolean(data.parsed.missing_field), data.transcript);
     }
   } catch (err) {
     navigate("home");
