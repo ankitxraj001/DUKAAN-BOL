@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dukaan Bol — Aapka Smart Shop Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,33 +15,106 @@
     <!-- ==================== SCREEN 1: HOME ==================== -->
     <section id="screen-home" class="screen active">
       <header class="hero-header">
-        <button class="bell-btn" onclick="navigate('summary')" title="Daily Summary">🔔</button>
-        <div class="shop-badge">🏪</div>
+        <button class="bell-btn" onclick="navigate('summary')" aria-label="Daily Summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+
+        <!-- Illustrated Kirana Shop Brand Emblem -->
+        <div class="shop-emblem">
+          <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <rect x="10" y="26" width="44" height="28" rx="4" fill="#FBF6EC"/>
+            <rect x="26" y="36" width="12" height="18" rx="2" fill="#8D5524"/>
+            <rect x="14" y="34" width="9" height="9" rx="1.5" fill="#7DD3FC" stroke="#0B5E38" stroke-width="1.5"/>
+            <rect x="41" y="34" width="9" height="9" rx="1.5" fill="#7DD3FC" stroke="#0B5E38" stroke-width="1.5"/>
+            <path d="M7 26L12 13H52L57 26H7Z" fill="#E0533C"/>
+            <path d="M17 13L15 26H24L25 13H17Z" fill="#FFF7ED"/>
+            <path d="M33 13L33 26H42L40 13H33Z" fill="#FFF7ED"/>
+            <path d="M49 13L51 26H57L52 13H49Z" fill="#FFF7ED"/>
+            <path d="M7 26C7 29 10 30 12.5 30C15 30 17 28.5 17 26C17 28.5 19.5 30 22 30C24.5 30 27 28.5 27 26C27 28.5 29.5 30 32 30C34.5 30 37 28.5 37 26C37 28.5 39.5 30 42 30C44.5 30 47 28.5 47 26C47 28.5 49.5 30 52 30C54.5 30 57 29 57 26" fill="#C93F2A"/>
+            <rect x="6" y="53" width="52" height="4" rx="2" fill="#1B8A56"/>
+          </svg>
+        </div>
+
         <h1>Dukaan Bol</h1>
         <p class="subtitle">Aapka Smart Shop Assistant</p>
-        <p class="location">📍 Hyderabad, Telangana</p>
+        <p class="location">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          Hyderabad, Telangana
+        </p>
       </header>
 
       <div class="sheet-body home-body">
+        <!-- Subtle Hyderabad Charminar Skyline Silhouette -->
+        <div class="skyline-bg" aria-hidden="true">
+          <svg viewBox="0 0 400 130" preserveAspectRatio="none">
+            <g fill="#7BB686" opacity="0.22">
+              <!-- Left buildings -->
+              <rect x="10" y="75" width="24" height="55" rx="2"/>
+              <rect x="38" y="58" width="20" height="72" rx="2"/>
+              <path d="M62 130V88C62 78 78 78 78 88V130Z"/>
+              <!-- Right Charminar-inspired silhouette -->
+              <rect x="318" y="42" width="10" height="88"/>
+              <circle cx="323" cy="38" r="6"/>
+              <rect x="366" y="42" width="10" height="88"/>
+              <circle cx="371" cy="38" r="6"/>
+              <rect x="326" y="64" width="42" height="66"/>
+              <path d="M336 130V95C336 84 358 84 358 95V130Z" fill="#FAF8F2"/>
+              <rect x="304" y="88" width="14" height="42"/>
+              <rect x="376" y="84" width="16" height="46"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="greeting">
-          <h2>Namaste! 🙏<br>Aaj kya record karna hai?</h2>
+          <h2>
+            Namaste!
+            <svg class="inline-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+              <path d="M12 3C11 6 9 9.5 6 12.5C5.2 13.3 5.2 14.5 6 15.2L9.5 18.5L12 16V3Z" fill="#E8A55A"/>
+              <path d="M12 3C13 6 15 9.5 18 12.5C18.8 13.3 18.8 14.5 18 15.2L14.5 18.5L12 16V3Z" fill="#D98B3E"/>
+              <rect x="9.5" y="18" width="5" height="3" rx="1.5" fill="#0F6B41"/>
+            </svg>
+            <br>Aaj kya record karna hai?
+          </h2>
           <p>Sale, udhaar, expense, ya payment?</p>
         </div>
 
         <div class="mic-stage">
-          <button class="big-mic" onclick="startVoiceFlow()" aria-label="Tap or Speak">
-            <span>🎙️</span>
-          </button>
+          <div class="home-mic-wrap">
+            <span class="mic-ring ring-1"></span>
+            <span class="mic-ring ring-2"></span>
+            <button class="big-mic" onclick="startVoiceFlow()" aria-label="Tap or Speak">
+              <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor">
+                <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/>
+                <path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.08A7 7 0 0 0 19 11z"/>
+              </svg>
+            </button>
+          </div>
           <p class="mic-caption">Tap or Speak</p>
+
           <div class="lang-row">
-            <select id="langSelect" class="lang-pill" onchange="changeLanguage()">
-              <option value="hi,en">🌐 Hindi</option>
-              <option value="te,en">🌐 Telugu</option>
-              <option value="en,hi">🌐 English</option>
-              <option value="hi,te,en">🌐 Hinglish / Mix</option>
-            </select>
-            <button class="mini-pill" onclick="openManualEntry()">+ Type Entry</button>
-            <button class="mini-pill" onclick="navigate('ask')">💬 Ask</button>
+            <div class="select-pill">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0B5E38" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <select id="langSelect" onchange="changeLanguage()">
+                <option value="hi,en">Hindi</option>
+                <option value="te,en">Telugu</option>
+                <option value="en,hi">English</option>
+                <option value="hi,te,en">Hinglish / Mix</option>
+              </select>
+            </div>
+            <button class="mini-pill" onclick="openManualEntry()">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Type Entry
+            </button>
+            <button class="mini-pill" onclick="navigate('ask')">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Ask
+            </button>
           </div>
         </div>
 
@@ -46,22 +122,33 @@
 
         <div class="dash-header">
           <h3>Aaj ka Dashboard</h3>
-          <button class="link-btn" onclick="navigate('summary')">View All ›</button>
+          <button class="link-btn" onclick="navigate('summary')">
+            View All
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
         <div class="dash-row-3">
           <div class="tile tile-green" onclick="navigate('summary')">
-            <div class="tile-icon">📈</div>
+            <div class="tile-svg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
             <div class="tile-val" id="dSales">₹0</div>
             <div class="tile-lbl">Sale</div>
           </div>
+
           <div class="tile tile-blue" onclick="navigate('summary')">
-            <div class="tile-icon">💵</div>
+            <div class="tile-svg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+            </div>
             <div class="tile-val" id="dCash">₹0</div>
             <div class="tile-lbl">Cash</div>
           </div>
+
           <div class="tile tile-purple" onclick="navigate('summary')">
-            <div class="tile-icon">📱</div>
+            <div class="tile-svg">
+              <span class="upi-chip">UPI</span>
+            </div>
             <div class="tile-val" id="dUpi">₹0</div>
             <div class="tile-lbl">UPI</div>
           </div>
@@ -69,14 +156,19 @@
 
         <div class="dash-row-2">
           <div class="tile-wide tile-peach" onclick="navigate('customers')">
-            <span class="tile-icon">👥</span>
+            <div class="wide-icon peach-ic">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
             <div>
               <div class="tile-val" id="dUdhaar">₹0</div>
               <div class="tile-lbl">Udhaar</div>
             </div>
           </div>
+
           <div class="tile-wide tile-mint" onclick="navigate('history')">
-            <span class="tile-icon">🧾</span>
+            <div class="wide-icon mint-ic">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            </div>
             <div>
               <div class="tile-val" id="dExpenses">₹0</div>
               <div class="tile-lbl">Expenses</div>
@@ -89,8 +181,11 @@
     <!-- ==================== SCREEN 2: LISTENING OVERLAY ==================== -->
     <section id="screen-listening" class="screen screen-dark-green">
       <div class="listen-top">
-        <button class="back-btn" onclick="cancelVoiceFlow()">←</button>
+        <button class="back-btn" onclick="cancelVoiceFlow()" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
       </div>
+
       <div class="listen-center">
         <h2>Listening...</h2>
         <p id="listenSub">Kripya spasht roop se boliye</p>
@@ -98,19 +193,27 @@
         <div class="ripple-wrap" onclick="stopVoiceFlow()">
           <div class="ripple r1"></div>
           <div class="ripple r2"></div>
-          <div class="listen-mic">🎙️</div>
+          <div class="ripple r3"></div>
+          <div class="listen-mic">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor">
+              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/>
+              <path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.08A7 7 0 0 0 19 11z"/>
+            </svg>
+          </div>
         </div>
 
         <div class="wave-bars" id="waveBars">
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <p class="stop-hint">Tap mic to finish speaking</p>
+        <p class="stop-hint">Tap microphone to finish &amp; transcribe</p>
       </div>
 
       <div class="listen-bottom">
         <button class="retry-pill" onclick="restartVoiceFlow()">
-          🔄 Awaz clear nahi aayi? Dobara boliye
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0B5E38" stroke-width="2.4"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Awaz clear nahi aayi? Dobara boliye
         </button>
       </div>
     </section>
@@ -118,18 +221,40 @@
     <!-- ==================== SCREEN 3: CONFIRM ENTRY ==================== -->
     <section id="screen-confirm" class="screen">
       <div class="top-green-bar">
-        <button class="back-btn" onclick="navigate('home')">←</button>
+        <button class="back-btn" onclick="navigate('home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
       </div>
       <div class="sheet-body confirm-body">
-        <div class="check-badge">✓</div>
+        <div class="confetti-stage">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span>
+          <div class="check-badge">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
         <h2 class="center-title">Confirm Your Entry</h2>
 
         <div class="confirm-card" id="confirmReadonly">
-          <div class="c-row"><span class="c-ico">👤</span><div><small>Customer</small><strong id="cCustomer">—</strong></div></div>
-          <div class="c-row"><span class="c-ico">📦</span><div><small>Item</small><strong id="cItem">—</strong></div></div>
-          <div class="c-row"><span class="c-ico">⚖️</span><div><small>Quantity</small><strong id="cQty">—</strong></div></div>
-          <div class="c-row"><span class="c-ico">💵</span><div><small>Amount</small><strong id="cAmount">₹0</strong></div></div>
-          <div class="c-row"><span class="c-ico">💳</span><div><small>Payment Mode</small><strong id="cMode">—</strong></div></div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <div><small>Customer</small><strong id="cCustomer">—</strong></div>
+          </div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+            <div><small>Item</small><strong id="cItem">—</strong></div>
+          </div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></span>
+            <div><small>Quantity</small><strong id="cQty">—</strong></div>
+          </div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+            <div><small>Amount</small><strong id="cAmount">₹0</strong></div>
+          </div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+            <div><small>Payment Mode</small><strong id="cMode">—</strong></div>
+          </div>
         </div>
 
         <div class="confirm-edit" id="confirmEditForm" style="display:none;">
@@ -157,13 +282,19 @@
         </div>
 
         <div class="speech-bubble">
-          <span>🔊</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <p id="confirmSpeechText">Sahi hai?</p>
         </div>
 
         <div class="confirm-actions">
-          <button class="btn-soft" id="editToggleBtn" onclick="toggleConfirmEdit()">✏️ Edit</button>
-          <button class="btn-primary" onclick="submitConfirmedEntry()">✓ Haan</button>
+          <button class="btn-soft" id="editToggleBtn" onclick="toggleConfirmEdit()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Edit</span>
+          </button>
+          <button class="btn-primary" onclick="submitConfirmedEntry()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Haan</span>
+          </button>
         </div>
       </div>
     </section>
@@ -171,12 +302,53 @@
     <!-- ==================== SCREEN 4: ENTRY SAVED ==================== -->
     <section id="screen-saved" class="screen">
       <div class="saved-hero">
-        <div class="check-badge large">✓</div>
+        <span class="sparkle sp1">✦</span>
+        <span class="sparkle sp2">✦</span>
+        <div class="check-badge large">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
       </div>
       <div class="sheet-body saved-body">
         <h2>Entry Save Ho Gayi!</h2>
         <p id="savedMessage" class="saved-msg">Record updated.</p>
-        <div class="shop-art">🌳 🏪 🌳</div>
+
+        <!-- Illustrated Indian Kirana Shop with Trees -->
+        <div class="shop-illustration">
+          <svg viewBox="0 0 320 150" width="100%" height="145" fill="none">
+            <!-- Ground Hills -->
+            <ellipse cx="160" cy="142" rx="150" ry="26" fill="#C7E6B5"/>
+            <ellipse cx="160" cy="148" rx="135" ry="22" fill="#89C46F"/>
+            <!-- Left Tree -->
+            <rect x="44" y="96" width="8" height="32" rx="3" fill="#7D4F2D"/>
+            <circle cx="48" cy="80" r="22" fill="#59A947"/>
+            <circle cx="36" cy="86" r="14" fill="#6BBF59"/>
+            <!-- Right Tree -->
+            <rect x="268" y="96" width="8" height="32" rx="3" fill="#7D4F2D"/>
+            <circle cx="272" cy="80" r="22" fill="#59A947"/>
+            <circle cx="284" cy="86" r="14" fill="#6BBF59"/>
+            <!-- Shop Building -->
+            <rect x="96" y="54" width="128" height="72" rx="6" fill="#FFF7E8" stroke="#D9C5A3" stroke-width="2"/>
+            <!-- Signboard -->
+            <rect x="130" y="34" width="60" height="16" rx="4" fill="#0B5E38"/>
+            <rect x="138" y="40" width="44" height="4" rx="2" fill="#FDE68A"/>
+            <!-- Striped Awning -->
+            <path d="M88 58L98 44H222L232 58H88Z" fill="#DF513A"/>
+            <path d="M108 44L104 58H120L122 44H108Z" fill="#FFF7ED"/>
+            <path d="M138 44L136 58H152L152 44H138Z" fill="#FFF7ED"/>
+            <path d="M168 44L168 58H184L182 44H168Z" fill="#FFF7ED"/>
+            <path d="M198 44L200 58H216L212 44H198Z" fill="#FFF7ED"/>
+            <rect x="88" y="58" width="144" height="6" rx="3" fill="#C43D28"/>
+            <!-- Door & Windows -->
+            <rect x="110" y="76" width="32" height="50" rx="3" fill="#C2814C"/>
+            <circle cx="136" cy="102" r="2.5" fill="#FDE68A"/>
+            <rect x="154" y="76" width="56" height="32" rx="3" fill="#BAE6FD" stroke="#8C5A34" stroke-width="2.5"/>
+            <line x1="182" y1="76" x2="182" y2="108" stroke="#8C5A34" stroke-width="2"/>
+            <rect x="150" y="108" width="64" height="6" rx="2" fill="#8C5A34"/>
+            <!-- Steps -->
+            <rect x="102" y="124" width="116" height="6" rx="2" fill="#E5D5B7"/>
+          </svg>
+        </div>
+
         <button class="btn-primary full" onclick="navigate('home')">Okay</button>
       </div>
     </section>
@@ -184,7 +356,9 @@
     <!-- ==================== SCREEN 5: CUSTOMERS & CREDIT ==================== -->
     <section id="screen-customers" class="screen">
       <div class="app-bar">
-        <button class="back-btn" onclick="navigate('home')">←</button>
+        <button class="back-btn" onclick="navigate('home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
         <h2>Customer Credit</h2>
         <button class="bar-action" onclick="openManualEntry('UDHAAR')">+ Add</button>
       </div>
@@ -194,13 +368,17 @@
     <!-- Single Customer Detail Screen -->
     <section id="screen-customer-detail" class="screen">
       <div class="app-bar">
-        <button class="back-btn" onclick="navigate('customers')">←</button>
+        <button class="back-btn" onclick="navigate('customers')" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
         <h2>Customer Credit</h2>
-        <span></span>
+        <span style="width:24px"></span>
       </div>
       <div class="sheet-body">
         <div class="cust-profile">
-          <div class="avatar">👤</div>
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>
+          </div>
           <div class="cust-info">
             <h3 id="cdName">Customer</h3>
             <small id="cdPhoneDisplay">No phone saved</small>
@@ -222,19 +400,27 @@
             <input id="cdPhoneInput" type="tel" placeholder="91XXXXXXXXXX" />
           </label>
           <button class="btn-soft full" onclick="saveCustomerPhone()">Save Number</button>
-          <button class="btn-outline full" onclick="draftWhatsAppReminder()">💬 Draft WhatsApp Reminder (With Approval)</button>
+          <button class="btn-outline full" onclick="draftWhatsAppReminder()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.75 4.88-1.28A10 10 0 1 0 12 2zm5.2 14.1c-.22.62-1.28 1.18-1.78 1.26-.46.07-1.05.1-1.7-.11a14.4 14.4 0 0 1-5.8-4.1c-1.4-1.7-1.88-3.04-1.88-3.98 0-.94.48-1.4.65-1.6.17-.18.38-.23.51-.23h.37c.12 0 .28-.04.44.34.16.4.56 1.38.61 1.48.05.1.08.22.01.35-.06.13-.1.22-.2.34-.1.12-.21.26-.3.35-.1.1-.2.21-.09.4.12.2.52.86 1.12 1.4.77.69 1.42.9 1.62 1 .2.1.32.08.44-.05.12-.13.5-.58.63-.78.13-.2.27-.17.45-.1.18.06 1.16.55 1.36.65.2.1.33.15.38.23.05.08.05.48-.17 1.1z"/></svg>
+            Draft WhatsApp Reminder
+          </button>
         </div>
 
-        <button class="btn-primary full sticky-bottom-btn" onclick="openRecordPayment()">📞 Record Payment</button>
+        <button class="btn-primary full" onclick="openRecordPayment()">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Record Payment
+        </button>
       </div>
     </section>
 
     <!-- ==================== SCREEN 6: AAJ KA SUMMARY ==================== -->
     <section id="screen-summary" class="screen">
       <div class="app-bar">
-        <button class="back-btn" onclick="navigate('home')">←</button>
+        <button class="back-btn" onclick="navigate('home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
         <h2>Aaj ka Summary</h2>
-        <span></span>
+        <span style="width:24px"></span>
       </div>
       <div class="sheet-body">
         <div class="summary-hero-card">
@@ -242,47 +428,92 @@
             <p>Aaj ki Total Bikri</p>
             <h2 id="sTotalSales">₹0</h2>
           </div>
-          <div class="mini-bars"><span></span><span></span><span></span><span></span></div>
+          <div class="mini-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         </div>
 
         <div class="summary-grid">
-          <div class="s-card"><span>💵</span><small>Cash</small><strong id="sCash">₹0</strong></div>
-          <div class="s-card"><span>📱</span><small>UPI</small><strong id="sUpi">₹0</strong></div>
-          <div class="s-card"><span>👥</span><small>Naya Udhaar</small><strong id="sUdhaar">₹0</strong></div>
-          <div class="s-card"><span>💰</span><small>Payments</small><strong id="sPayments">₹0</strong></div>
-          <div class="s-card"><span>🧾</span><small>Expenses</small><strong id="sExpenses">₹0</strong></div>
-          <div class="s-card"><span>⏳</span><small>Pending</small><strong id="sPending">₹0</strong></div>
+          <div class="s-card">
+            <div class="s-icon green-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+            <small>Cash</small><strong id="sCash">₹0</strong>
+          </div>
+          <div class="s-card">
+            <div class="s-icon purple-bg"><span class="upi-mini">UPI</span></div>
+            <small>UPI</small><strong id="sUpi">₹0</strong>
+          </div>
+          <div class="s-card">
+            <div class="s-icon orange-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <small>Naya Udhaar</small><strong id="sUdhaar">₹0</strong>
+          </div>
+          <div class="s-card">
+            <div class="s-icon teal-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <small>Payments</small><strong id="sPayments">₹0</strong>
+          </div>
+          <div class="s-card">
+            <div class="s-icon blue-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/></svg></div>
+            <small>Expenses</small><strong id="sExpenses">₹0</strong>
+          </div>
+          <div class="s-card">
+            <div class="s-icon red-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <small>Pending</small><strong id="sPending">₹0</strong>
+          </div>
         </div>
 
-        <button class="btn-primary full" onclick="speakDailySummary()">🔊 Summary Sunao</button>
+        <button class="btn-primary full" onclick="speakDailySummary()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Summary Sunao
+        </button>
       </div>
     </section>
 
     <!-- ==================== SCREEN 7: ASK ANYTHING ==================== -->
     <section id="screen-ask" class="screen">
       <div class="app-bar">
-        <button class="back-btn" onclick="navigate('home')">←</button>
+        <button class="back-btn" onclick="navigate('home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
         <h2>Ask Anything</h2>
-        <span></span>
+        <span style="width:24px"></span>
       </div>
       <div class="sheet-body ask-body">
         <div class="q-list">
-          <button class="q-pill q-purple" onclick="askQuestion('Aaj kitna bikri hua?')">🎙️ Aaj kitna bikri hua?</button>
-          <button class="q-pill q-blue" onclick="askQuestion('Kiske paise pending hain?')">🎙️ Kiske paise pending hain?</button>
-          <button class="q-pill q-indigo" onclick="askQuestion('Aaj cash kitna aaya?')">🎙️ Aaj cash kitna aaya?</button>
-          <button class="q-pill q-mint" onclick="askQuestion('Aaj kitna kharcha hua?')">🎙️ Aaj kitna kharcha hua?</button>
-          <button class="q-pill q-lavender" onclick="askQuestion('Is hafte sabse zyada kya becha?')">🎙️ Is hafte sabse zyada kya becha?</button>
+          <button class="q-pill q-purple" onclick="askQuestion('Aaj kitna bikri hua?')">
+            <span class="q-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/></svg></span>
+            Aaj kitna bikri hua?
+          </button>
+          <button class="q-pill q-blue" onclick="askQuestion('Kiske paise pending hain?')">
+            <span class="q-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/></svg></span>
+            Kiske paise pending hain?
+          </button>
+          <button class="q-pill q-indigo" onclick="askQuestion('Aaj cash kitna aaya?')">
+            <span class="q-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/></svg></span>
+            Aaj cash kitna aaya?
+          </button>
+          <button class="q-pill q-mint" onclick="askQuestion('Aaj kitna kharcha hua?')">
+            <span class="q-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/></svg></span>
+            Aaj kitna kharcha hua?
+          </button>
+          <button class="q-pill q-lavender" onclick="askQuestion('Is hafte sabse zyada kya becha?')">
+            <span class="q-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/></svg></span>
+            Is hafte sabse zyada kya becha?
+          </button>
         </div>
 
         <div class="ask-input-row">
           <input id="customQuestion" type="text" placeholder="Ask in Hindi, Telugu, or English..." />
-          <button class="btn-primary" onclick="askCustomQuestion()">Ask</button>
+          <button class="btn-primary compact" onclick="askCustomQuestion()">Ask</button>
         </div>
 
         <div id="askAnswerBox" class="answer-box" style="display:none;"></div>
 
         <div class="ask-mic-footer">
-          <button class="big-mic small" onclick="startVoiceFlow()">🎙️</button>
+          <div class="mini-wave"><span></span><span></span><span></span><span></span></div>
+          <button class="big-mic small" onclick="startVoiceFlow()" aria-label="Speak Question">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/>
+              <path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.08A7 7 0 0 0 19 11z"/>
+            </svg>
+          </button>
+          <div class="mini-wave"><span></span><span></span><span></span><span></span></div>
         </div>
       </div>
     </section>
@@ -290,7 +521,9 @@
     <!-- ==================== HISTORY SCREEN ==================== -->
     <section id="screen-history" class="screen">
       <div class="app-bar">
-        <button class="back-btn" onclick="navigate('home')">←</button>
+        <button class="back-btn" onclick="navigate('home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
         <h2>History</h2>
         <button class="bar-action" onclick="navigate('summary')">Summary</button>
       </div>
@@ -300,37 +533,81 @@
     <!-- ==================== SCREEN 8: MORE ==================== -->
     <section id="screen-more" class="screen">
       <div class="app-bar">
-        <span>☰</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <h2>More</h2>
-        <span></span>
+        <span style="width:22px"></span>
       </div>
       <div class="sheet-body">
         <div class="store-card">
-          <div class="shop-badge small">🏪</div>
-          <div>
+          <div class="store-thumb">
+            <svg viewBox="0 0 64 64" width="42" height="42" fill="none">
+              <rect x="10" y="26" width="44" height="28" rx="4" fill="#FBF6EC"/>
+              <rect x="26" y="36" width="12" height="18" rx="2" fill="#8D5524"/>
+              <path d="M7 26L12 13H52L57 26H7Z" fill="#E0533C"/>
+              <path d="M18 13L16 26H25L26 13H18Z" fill="#FFF7ED"/>
+              <path d="M35 13L35 26H44L42 13H35Z" fill="#FFF7ED"/>
+              <rect x="6" y="53" width="52" height="4" rx="2" fill="#1B8A56"/>
+            </svg>
+          </div>
+          <div class="store-meta">
             <h3>My Store</h3>
             <p>Hyderabad, TG</p>
           </div>
-          <span>›</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#94a3b8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
 
         <div class="menu-list">
-          <button class="menu-item" onclick="navigate('home')"><span>🌐</span><div>Language / Bhasha (TE / HI / EN)</div><span>›</span></button>
-          <button class="menu-item" onclick="syncOfflineQueue()"><span>☁️</span><div>Backup & Sync (Offline Safe) <small id="offlineCount"></small></div><span>›</span></button>
-          <button class="menu-item" onclick="navigate('customers')"><span>💬</span><div>WhatsApp Reminder (With Approval)</div><span>›</span></button>
-          <button class="menu-item" onclick="navigate('ask')"><span>🎙️</span><div>Ask Anything (Voice Q&A)</div><span>›</span></button>
-          <button class="menu-item" onclick="alert('Dukaan Bol — Voice-first shop assistant for kirana owners.')"><span>ℹ️</span><div>About Dukaan Bol</div><span>›</span></button>
-          <button class="menu-item danger" onclick="resetAllData()"><span>🗑️</span><div>Reset All Shop Data</div><span>›</span></button>
+          <button class="menu-item" onclick="navigate('home')">
+            <span class="m-ic blue-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <div class="m-txt"><strong>Language / Bhasha</strong><small>TE / HI / EN / Hinglish</small></div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="syncOfflineQueue()">
+            <span class="m-ic teal-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+            <div class="m-txt"><strong>Backup &amp; Sync</strong><small>Offline Safe <span id="offlineCount"></span></small></div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="navigate('customers')">
+            <span class="m-ic green-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.75 4.88-1.28A10 10 0 1 0 12 2zm5.2 14.1c-.22.62-1.28 1.18-1.78 1.26-.46.07-1.05.1-1.7-.11a14.4 14.4 0 0 1-5.8-4.1c-1.4-1.7-1.88-3.04-1.88-3.98 0-.94.48-1.4.65-1.6.17-.18.38-.23.51-.23h.37c.12 0 .28-.04.44.34.16.4.56 1.38.61 1.48.05.1.08.22.01.35-.06.13-.1.22-.2.34-.1.12-.21.26-.3.35-.1.1-.2.21-.09.4.12.2.52.86 1.12 1.4.77.69 1.42.9 1.62 1 .2.1.32.08.44-.05.12-.13.5-.58.63-.78.13-.2.27-.17.45-.1.18.06 1.16.55 1.36.65.2.1.33.15.38.23.05.08.05.48-.17 1.1z"/></svg></span>
+            <div class="m-txt"><strong>WhatsApp Reminder</strong><small>With Shopkeeper Approval</small></div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="navigate('ask')">
+            <span class="m-ic purple-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+            <div class="m-txt"><strong>Ask Anything</strong><small>Voice Business Insights</small></div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <button class="menu-item danger" onclick="resetAllData()">
+            <span class="m-ic red-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></span>
+            <div class="m-txt"><strong>Reset All Shop Data</strong><small>Clear local ledger</small></div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ef4444" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ==================== BOTTOM NAVIGATION ==================== -->
     <nav class="bottom-nav" id="bottomNav">
-      <button class="nav-item active" data-screen="home" onclick="navigate('home')"><span>🏠</span><small>Home</small></button>
-      <button class="nav-item" data-screen="customers" onclick="navigate('customers')"><span>👥</span><small>Customers</small></button>
-      <button class="nav-item" data-screen="history" onclick="navigate('history')"><span>🕒</span><small>History</small></button>
-      <button class="nav-item" data-screen="more" onclick="navigate('more')"><span>☰</span><small>More</small></button>
+      <button class="nav-item active" data-screen="home" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <small>Home</small>
+      </button>
+      <button class="nav-item" data-screen="customers" onclick="navigate('customers')">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <small>Customers</small>
+      </button>
+      <button class="nav-item" data-screen="history" onclick="navigate('history')">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <small>History</small>
+      </button>
+      <button class="nav-item" data-screen="more" onclick="navigate('more')">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <small>More</small>
+      </button>
     </nav>
 
   </div>

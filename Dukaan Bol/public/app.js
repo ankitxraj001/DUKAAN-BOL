@@ -44,7 +44,7 @@ function navigate(screenId) {
 }
 
 function changeLanguage() {
-  showNotice("Language updated.");
+  showNotice("Language preference updated.");
 }
 
 // --- Fetch Data from Backend ---
@@ -62,14 +62,12 @@ async function refreshData() {
 function renderAllViews() {
   const fmt = n => `₹${Math.round(n || 0).toLocaleString("en-IN")}`;
 
-  // Home Dashboard
   document.getElementById("dSales").textContent = fmt(summaryData.totalSales);
   document.getElementById("dCash").textContent = fmt(summaryData.cash);
   document.getElementById("dUpi").textContent = fmt(summaryData.upi);
   document.getElementById("dUdhaar").textContent = fmt(summaryData.pendingTotal);
   document.getElementById("dExpenses").textContent = fmt(summaryData.expenses);
 
-  // Summary Screen
   document.getElementById("sTotalSales").textContent = fmt(summaryData.totalSales);
   document.getElementById("sCash").textContent = fmt(summaryData.cash);
   document.getElementById("sUpi").textContent = fmt(summaryData.upi);
@@ -78,7 +76,6 @@ function renderAllViews() {
   document.getElementById("sExpenses").textContent = fmt(summaryData.expenses);
   document.getElementById("sPending").textContent = fmt(summaryData.pendingTotal);
 
-  // Customers List
   const cList = document.getElementById("customersListView");
   if (!summaryData.customers.length) {
     cList.innerHTML = `<div class="empty-box">No customer udhaar accounts yet.<br>Record an Udhaar entry to see customers here.</div>`;
@@ -90,14 +87,13 @@ function renderAllViews() {
           <small>${c.pending_balance > 0 ? "Pending balance" : "All cleared"}</small>
         </div>
         <div style="text-align:right">
-          <strong style="color:${c.pending_balance > 0 ? "var(--danger)" : "var(--green-dark)"}">${fmt(c.pending_balance)}</strong>
+          <strong style="color:${c.pending_balance > 0 ? "var(--danger)" : "var(--green-dark)"}">${fmt(c.pending_balance)}</strong><br>
           <span class="badge ${c.pending_balance > 0 ? "pending" : "paid"}">${c.pending_balance > 0 ? "Pending" : "Paid"}</span>
         </div>
       </div>
     `).join("");
   }
 
-  // History List
   const hList = document.getElementById("historyListView");
   if (!summaryData.entries.length) {
     hList.innerHTML = `<div class="empty-box">No entries recorded yet.<br>Tap the mic on Home to record your first entry.</div>`;
@@ -111,7 +107,9 @@ function renderAllViews() {
         <div style="text-align:right">
           <strong>${fmt(e.amount)}</strong><br>
           <span class="badge ${e.status === "Pending" ? "pending" : "paid"}">${e.entry_type}</span>
-          <button style="border:none;background:none;color:var(--danger);cursor:pointer;margin-left:6px" onclick="deleteEntry(${e.id})">✕</button>
+          <button class="del-btn" aria-label="Delete" onclick="deleteEntry(${e.id})">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
     `).join("");
@@ -138,11 +136,11 @@ function openConfirmScreen(draft, startInEdit = false) {
 
   document.getElementById("confirmReadonly").style.display = isEditMode ? "none" : "block";
   document.getElementById("confirmEditForm").style.display = isEditMode ? "flex" : "none";
-  document.getElementById("editToggleBtn").textContent = isEditMode ? "✓ Preview" : "✏️ Edit";
+  document.querySelector("#editToggleBtn span").textContent = isEditMode ? "Preview" : "Edit";
 
   const promptText = draft.missing_field === "customer_name"
     ? "Kis customer ko udhaar diya? Edit karke naam daalein."
-    : `${draft.customer_name} ko ${draft.quantity} ${draft.item}, ${draft.amount || 0} rupaye ${draft.payment_mode}. Sahi hai?`;
+    : `${draft.customer_name || "Customer"} ko ${draft.quantity} ${draft.item || "item"}, ${draft.amount || 0} rupaye ${draft.payment_mode}. Sahi hai?`;
 
   document.getElementById("confirmSpeechText").textContent = `"${promptText}"`;
   navigate("confirm");
@@ -175,7 +173,7 @@ function toggleConfirmEdit() {
   } else {
     document.getElementById("confirmReadonly").style.display = "none";
     document.getElementById("confirmEditForm").style.display = "flex";
-    document.getElementById("editToggleBtn").textContent = "✓ Preview";
+    document.querySelector("#editToggleBtn span").textContent = "Preview";
   }
 }
 
@@ -214,7 +212,6 @@ async function submitConfirmedEntry() {
     navigate("saved");
     speak(`Entry save ho gayi. ${msg}`);
   } catch {
-    // Offline-first fallback
     const queue = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
     queue.push(payload);
     localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(queue));
@@ -249,7 +246,7 @@ async function openCustomerDetail(name) {
             <small>${h.created_at.slice(0, 10)}</small>
           </div>
           <div style="text-align:right">
-            <strong>₹${h.amount}</strong>
+            <strong>₹${h.amount}</strong><br>
             <span class="badge ${h.status === "Pending" ? "pending" : "paid"}">${h.status}</span>
           </div>
         </div>
@@ -353,8 +350,25 @@ async function resetAllData() {
   navigate("home");
 }
 
-// --- Wispr Flow 16kHz WAV Recording ---
-let audioCtx, mediaStream, processor, sourceNode, chunks = [];
+// --- Wispr Flow 16kHz WAV Recording + Live Waveform Visualizer ---
+let audioCtx, mediaStream, processor, sourceNode, analyser, rafId, chunks = [];
+
+function startWaveVisualizer() {
+  const bars = document.querySelectorAll("#waveBars span");
+  const dataArray = new Uint8Array(analyser.frequencyBinCount);
+  bars.forEach(b => (b.style.animation = "none"));
+
+  function tick() {
+    analyser.getByteFrequencyData(dataArray);
+    bars.forEach((bar, i) => {
+      const val = dataArray[i * 3] || 0;
+      const h = Math.max(8, Math.min(42, Math.round((val / 255) * 42)));
+      bar.style.height = `${h}px`;
+    });
+    rafId = requestAnimationFrame(tick);
+  }
+  tick();
+}
 
 async function startVoiceFlow() {
   navigate("listening");
@@ -363,18 +377,23 @@ async function startVoiceFlow() {
     mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     sourceNode = audioCtx.createMediaStreamSource(mediaStream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 128;
     processor = audioCtx.createScriptProcessor(4096, 1, 1);
     chunks = [];
     processor.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    sourceNode.connect(analyser);
     sourceNode.connect(processor);
     processor.connect(audioCtx.destination);
+    startWaveVisualizer();
   } catch {
     navigate("home");
-    showNotice("Microphone permission denied. Use + Type Entry instead.");
+    showNotice("Microphone permission denied. Use Type Entry instead.");
   }
 }
 
 function cleanupAudio() {
+  if (rafId) cancelAnimationFrame(rafId);
   try { processor?.disconnect(); sourceNode?.disconnect(); } catch {}
   mediaStream?.getTracks().forEach(t => t.stop());
   if (audioCtx && audioCtx.state !== "closed") audioCtx.close();
