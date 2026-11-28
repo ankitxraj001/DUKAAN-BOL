@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dukaan Bol — Aapka Smart Shop Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-shell">
+
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <section id="screen-home" class="screen active">
+      <header class="hero-header">
+        <button class="bell-btn" onclick="navigate('summary')" title="Daily Summary">🔔</button>
+        <div class="shop-badge">🏪</div>
+        <h1>Dukaan Bol</h1>
+        <p class="subtitle">Aapka Smart Shop Assistant</p>
+        <p class="location">📍 Hyderabad, Telangana</p>
+      </header>
+
+      <div class="sheet-body home-body">
+        <div class="greeting">
+          <h2>Namaste! 🙏<br>Aaj kya record karna hai?</h2>
+          <p>Sale, udhaar, expense, ya payment?</p>
+        </div>
+
+        <div class="mic-stage">
+          <button class="big-mic" onclick="startVoiceFlow()" aria-label="Tap or Speak">
+            <span>🎙️</span>
+          </button>
+          <p class="mic-caption">Tap or Speak</p>
+          <div class="lang-row">
+            <select id="langSelect" class="lang-pill" onchange="changeLanguage()">
+              <option value="hi,en">🌐 Hindi</option>
+              <option value="te,en">🌐 Telugu</option>
+              <option value="en,hi">🌐 English</option>
+              <option value="hi,te,en">🌐 Hinglish / Mix</option>
+            </select>
+            <button class="mini-pill" onclick="openManualEntry()">+ Type Entry</button>
+            <button class="mini-pill" onclick="navigate('ask')">💬 Ask</button>
+          </div>
+        </div>
+
+        <div id="homeNotice" class="notice-bar"></div>
+
+        <div class="dash-header">
+          <h3>Aaj ka Dashboard</h3>
+          <button class="link-btn" onclick="navigate('summary')">View All ›</button>
+        </div>
+
+        <div class="dash-row-3">
+          <div class="tile tile-green" onclick="navigate('summary')">
+            <div class="tile-icon">📈</div>
+            <div class="tile-val" id="dSales">₹0</div>
+            <div class="tile-lbl">Sale</div>
+          </div>
+          <div class="tile tile-blue" onclick="navigate('summary')">
+            <div class="tile-icon">💵</div>
+            <div class="tile-val" id="dCash">₹0</div>
+            <div class="tile-lbl">Cash</div>
+          </div>
+          <div class="tile tile-purple" onclick="navigate('summary')">
+            <div class="tile-icon">📱</div>
+            <div class="tile-val" id="dUpi">₹0</div>
+            <div class="tile-lbl">UPI</div>
+          </div>
+        </div>
+
+        <div class="dash-row-2">
+          <div class="tile-wide tile-peach" onclick="navigate('customers')">
+            <span class="tile-icon">👥</span>
+            <div>
+              <div class="tile-val" id="dUdhaar">₹0</div>
+              <div class="tile-lbl">Udhaar</div>
+            </div>
+          </div>
+          <div class="tile-wide tile-mint" onclick="navigate('history')">
+            <span class="tile-icon">🧾</span>
+            <div>
+              <div class="tile-val" id="dExpenses">₹0</div>
+              <div class="tile-lbl">Expenses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: LISTENING OVERLAY ==================== -->
+    <section id="screen-listening" class="screen screen-dark-green">
+      <div class="listen-top">
+        <button class="back-btn" onclick="cancelVoiceFlow()">←</button>
+      </div>
+      <div class="listen-center">
+        <h2>Listening...</h2>
+        <p id="listenSub">Kripya spasht roop se boliye</p>
+
+        <div class="ripple-wrap" onclick="stopVoiceFlow()">
+          <div class="ripple r1"></div>
+          <div class="ripple r2"></div>
+          <div class="listen-mic">🎙️</div>
+        </div>
+
+        <div class="wave-bars" id="waveBars">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="stop-hint">Tap mic to finish speaking</p>
+      </div>
+
+      <div class="listen-bottom">
+        <button class="retry-pill" onclick="restartVoiceFlow()">
+          🔄 Awaz clear nahi aayi? Dobara boliye
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: CONFIRM ENTRY ==================== -->
+    <section id="screen-confirm" class="screen">
+      <div class="top-green-bar">
+        <button class="back-btn" onclick="navigate('home')">←</button>
+      </div>
+      <div class="sheet-body confirm-body">
+        <div class="check-badge">✓</div>
+        <h2 class="center-title">Confirm Your Entry</h2>
+
+        <div class="confirm-card" id="confirmReadonly">
+          <div class="c-row"><span class="c-ico">👤</span><div><small>Customer</small><strong id="cCustomer">—</strong></div></div>
+          <div class="c-row"><span class="c-ico">📦</span><div><small>Item</small><strong id="cItem">—</strong></div></div>
+          <div class="c-row"><span class="c-ico">⚖️</span><div><small>Quantity</small><strong id="cQty">—</strong></div></div>
+          <div class="c-row"><span class="c-ico">💵</span><div><small>Amount</small><strong id="cAmount">₹0</strong></div></div>
+          <div class="c-row"><span class="c-ico">💳</span><div><small>Payment Mode</small><strong id="cMode">—</strong></div></div>
+        </div>
+
+        <div class="confirm-edit" id="confirmEditForm" style="display:none;">
+          <label>Entry Type
+            <select id="eType">
+              <option value="SALE">Sale</option>
+              <option value="UDHAAR">Udhaar (Credit)</option>
+              <option value="EXPENSE">Expense</option>
+              <option value="PAYMENT">Payment Received</option>
+            </select>
+          </label>
+          <label>Customer Name <input id="eCustomer" type="text" placeholder="e.g. Sharma Uncle" /></label>
+          <label>Item <input id="eItem" type="text" placeholder="e.g. Chawal" /></label>
+          <div class="two-col">
+            <label>Quantity <input id="eQty" type="text" placeholder="2 Kg" /></label>
+            <label>Amount (₹) <input id="eAmount" type="number" placeholder="0" /></label>
+          </div>
+          <label>Payment Mode
+            <select id="eMode">
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Udhaar">Udhaar</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="speech-bubble">
+          <span>🔊</span>
+          <p id="confirmSpeechText">Sahi hai?</p>
+        </div>
+
+        <div class="confirm-actions">
+          <button class="btn-soft" id="editToggleBtn" onclick="toggleConfirmEdit()">✏️ Edit</button>
+          <button class="btn-primary" onclick="submitConfirmedEntry()">✓ Haan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: ENTRY SAVED ==================== -->
+    <section id="screen-saved" class="screen">
+      <div class="saved-hero">
+        <div class="check-badge large">✓</div>
+      </div>
+      <div class="sheet-body saved-body">
+        <h2>Entry Save Ho Gayi!</h2>
+        <p id="savedMessage" class="saved-msg">Record updated.</p>
+        <div class="shop-art">🌳 🏪 🌳</div>
+        <button class="btn-primary full" onclick="navigate('home')">Okay</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: CUSTOMERS & CREDIT ==================== -->
+    <section id="screen-customers" class="screen">
+      <div class="app-bar">
+        <button class="back-btn" onclick="navigate('home')">←</button>
+        <h2>Customer Credit</h2>
+        <button class="bar-action" onclick="openManualEntry('UDHAAR')">+ Add</button>
+      </div>
+      <div class="sheet-body" id="customersListView"></div>
+    </section>
+
+    <!-- Single Customer Detail Screen -->
+    <section id="screen-customer-detail" class="screen">
+      <div class="app-bar">
+        <button class="back-btn" onclick="navigate('customers')">←</button>
+        <h2>Customer Credit</h2>
+        <span></span>
+      </div>
+      <div class="sheet-body">
+        <div class="cust-profile">
+          <div class="avatar">👤</div>
+          <div class="cust-info">
+            <h3 id="cdName">Customer</h3>
+            <small id="cdPhoneDisplay">No phone saved</small>
+          </div>
+          <div class="cust-due">
+            <strong id="cdPending">₹0</strong>
+            <small>Pending</small>
+          </div>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" onclick="toggleCustTab('history', this)">History</button>
+          <button class="sub-tab" onclick="toggleCustTab('details', this)">Details</button>
+        </div>
+
+        <div id="cdHistoryList"></div>
+        <div id="cdDetailsBox" style="display:none;" class="details-box">
+          <label>Customer WhatsApp Number
+            <input id="cdPhoneInput" type="tel" placeholder="91XXXXXXXXXX" />
+          </label>
+          <button class="btn-soft full" onclick="saveCustomerPhone()">Save Number</button>
+          <button class="btn-outline full" onclick="draftWhatsAppReminder()">💬 Draft WhatsApp Reminder (With Approval)</button>
+        </div>
+
+        <button class="btn-primary full sticky-bottom-btn" onclick="openRecordPayment()">📞 Record Payment</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: AAJ KA SUMMARY ==================== -->
+    <section id="screen-summary" class="screen">
+      <div class="app-bar">
+        <button class="back-btn" onclick="navigate('home')">←</button>
+        <h2>Aaj ka Summary</h2>
+        <span></span>
+      </div>
+      <div class="sheet-body">
+        <div class="summary-hero-card">
+          <div>
+            <p>Aaj ki Total Bikri</p>
+            <h2 id="sTotalSales">₹0</h2>
+          </div>
+          <div class="mini-bars"><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="s-card"><span>💵</span><small>Cash</small><strong id="sCash">₹0</strong></div>
+          <div class="s-card"><span>📱</span><small>UPI</small><strong id="sUpi">₹0</strong></div>
+          <div class="s-card"><span>👥</span><small>Naya Udhaar</small><strong id="sUdhaar">₹0</strong></div>
+          <div class="s-card"><span>💰</span><small>Payments</small><strong id="sPayments">₹0</strong></div>
+          <div class="s-card"><span>🧾</span><small>Expenses</small><strong id="sExpenses">₹0</strong></div>
+          <div class="s-card"><span>⏳</span><small>Pending</small><strong id="sPending">₹0</strong></div>
+        </div>
+
+        <button class="btn-primary full" onclick="speakDailySummary()">🔊 Summary Sunao</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 7: ASK ANYTHING ==================== -->
+    <section id="screen-ask" class="screen">
+      <div class="app-bar">
+        <button class="back-btn" onclick="navigate('home')">←</button>
+        <h2>Ask Anything</h2>
+        <span></span>
+      </div>
+      <div class="sheet-body ask-body">
+        <div class="q-list">
+          <button class="q-pill q-purple" onclick="askQuestion('Aaj kitna bikri hua?')">🎙️ Aaj kitna bikri hua?</button>
+          <button class="q-pill q-blue" onclick="askQuestion('Kiske paise pending hain?')">🎙️ Kiske paise pending hain?</button>
+          <button class="q-pill q-indigo" onclick="askQuestion('Aaj cash kitna aaya?')">🎙️ Aaj cash kitna aaya?</button>
+          <button class="q-pill q-mint" onclick="askQuestion('Aaj kitna kharcha hua?')">🎙️ Aaj kitna kharcha hua?</button>
+          <button class="q-pill q-lavender" onclick="askQuestion('Is hafte sabse zyada kya becha?')">🎙️ Is hafte sabse zyada kya becha?</button>
+        </div>
+
+        <div class="ask-input-row">
+          <input id="customQuestion" type="text" placeholder="Ask in Hindi, Telugu, or English..." />
+          <button class="btn-primary" onclick="askCustomQuestion()">Ask</button>
+        </div>
+
+        <div id="askAnswerBox" class="answer-box" style="display:none;"></div>
+
+        <div class="ask-mic-footer">
+          <button class="big-mic small" onclick="startVoiceFlow()">🎙️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HISTORY SCREEN ==================== -->
+    <section id="screen-history" class="screen">
+      <div class="app-bar">
+        <button class="back-btn" onclick="navigate('home')">←</button>
+        <h2>History</h2>
+        <button class="bar-action" onclick="navigate('summary')">Summary</button>
+      </div>
+      <div class="sheet-body" id="historyListView"></div>
+    </section>
+
+    <!-- ==================== SCREEN 8: MORE ==================== -->
+    <section id="screen-more" class="screen">
+      <div class="app-bar">
+        <span>☰</span>
+        <h2>More</h2>
+        <span></span>
+      </div>
+      <div class="sheet-body">
+        <div class="store-card">
+          <div class="shop-badge small">🏪</div>
+          <div>
+            <h3>My Store</h3>
+            <p>Hyderabad, TG</p>
+          </div>
+          <span>›</span>
+        </div>
+
+        <div class="menu-list">
+          <button class="menu-item" onclick="navigate('home')"><span>🌐</span><div>Language / Bhasha (TE / HI / EN)</div><span>›</span></button>
+          <button class="menu-item" onclick="syncOfflineQueue()"><span>☁️</span><div>Backup & Sync (Offline Safe) <small id="offlineCount"></small></div><span>›</span></button>
+          <button class="menu-item" onclick="navigate('customers')"><span>💬</span><div>WhatsApp Reminder (With Approval)</div><span>›</span></button>
+          <button class="menu-item" onclick="navigate('ask')"><span>🎙️</span><div>Ask Anything (Voice Q&A)</div><span>›</span></button>
+          <button class="menu-item" onclick="alert('Dukaan Bol — Voice-first shop assistant for kirana owners.')"><span>ℹ️</span><div>About Dukaan Bol</div><span>›</span></button>
+          <button class="menu-item danger" onclick="resetAllData()"><span>🗑️</span><div>Reset All Shop Data</div><span>›</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-screen="home" onclick="navigate('home')"><span>🏠</span><small>Home</small></button>
+      <button class="nav-item" data-screen="customers" onclick="navigate('customers')"><span>👥</span><small>Customers</small></button>
+      <button class="nav-item" data-screen="history" onclick="navigate('history')"><span>🕒</span><small>History</small></button>
+      <button class="nav-item" data-screen="more" onclick="navigate('more')"><span>☰</span><small>More</small></button>
+    </nav>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
