@@ -862,3 +862,56 @@ body {
 .nav-item.active { color: var(--green-dark); font-weight: 800; }
 .nav-item:active { transform: scale(0.92); }
 .nav-item small { font-size: 0.7rem; font-weight: 700; }
+
+/* ==================== NEW ADDITIONS ==================== */
+.sync-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  margin: 6px 0 0 6px;
+}
+.days {
+  display: block;
+  width: max-content;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+.d-ok   { background: #dcfce7; color: #15803d; }
+.d-mid  { background: #fef3c7; color: #b45309; }
+.d-late { background: #fee2e2; color: #b91c1c; }
+.remind-btn {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.heard-box {
+  background: #fff8e6;
+  border: 1px dashed #f0c36b;
+  color: #7a5200;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.search-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+  outline: none;
+}
