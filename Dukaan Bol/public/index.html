@@ -44,6 +44,8 @@
           <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
           Hyderabad, Telangana
         </p>
+        <!-- NEW: sync status pill -->
+        <span id="syncPill" class="sync-pill">☁️ Sab saved</span>
       </header>
 
       <div class="sheet-body home-body">
@@ -175,6 +177,13 @@
             </div>
           </div>
         </div>
+
+        <!-- NEW: top pending customers -->
+        <div class="dash-header">
+          <h3>Sabse zyada baaki</h3>
+          <button class="link-btn" onclick="navigate('customers')">Sab dekho ›</button>
+        </div>
+        <div id="topUdhaarList"></div>
       </div>
     </section>
 
@@ -281,6 +290,11 @@
           </label>
         </div>
 
+        <!-- NEW: what the mic heard -->
+        <div class="heard-box" id="heardBox" style="display:none;">
+          🎙️ Aapne kaha: <span id="heardText"></span>
+        </div>
+
         <div class="speech-bubble">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <p id="confirmSpeechText">Sahi hai?</p>
@@ -349,6 +363,8 @@
           </svg>
         </div>
 
+        <!-- NEW: undo button -->
+        <button class="btn-soft full" onclick="undoLastEntry()">↩️ Undo (galti se save hui?)</button>
         <button class="btn-primary full" onclick="navigate('home')">Okay</button>
       </div>
     </section>
@@ -362,7 +378,11 @@
         <h2>Customer Credit</h2>
         <button class="bar-action" onclick="openManualEntry('UDHAAR')">+ Add</button>
       </div>
-      <div class="sheet-body" id="customersListView"></div>
+      <!-- NEW: search bar added above the list -->
+      <div class="sheet-body">
+        <input id="custSearch" class="search-input" type="text" placeholder="🔍 Naam se dhundo" oninput="renderAllViews()" />
+        <div id="customersListView"></div>
+      </div>
     </section>
 
     <!-- Single Customer Detail Screen -->
