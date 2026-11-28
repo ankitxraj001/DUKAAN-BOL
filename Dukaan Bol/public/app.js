@@ -1,4 +1,6 @@
 const OFFLINE_QUEUE_KEY = "dukaan_bol_offline_queue";
+const LAST_SUMMARY_KEY = "dukaan_bol_last_summary"; // FIX: remembers last data for offline use
+let isSyncing = false; // FIX: stops two syncs running at the same time
 
 let summaryData = {
   totalSales: 0, cash: 0, upi: 0, newUdhaar: 0,
@@ -14,7 +16,20 @@ let lastHeard = "";
 let lastSavedId = null;
 
 // --- NEW helper functions ---
-function esc(name) { return name.replace(/'/g, "\\'"); }
+// FIX: escape text before putting it inside HTML (stops broken screens and script injection)
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// FIX: safe name for use inside onclick="fn('...')"
+function esc(name) {
+  return escapeHtml(String(name).replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+}
 
 function daysPending(name) {
   const list = (summaryData.entries || []).filter(
@@ -94,10 +109,20 @@ function changeLanguage() {
 async function refreshData() {
   try {
     const res = await fetch("/api/ledger/summary");
+    if (!res.ok) throw new Error("Server error");
     summaryData = await res.json();
+    try { localStorage.setItem(LAST_SUMMARY_KEY, JSON.stringify(summaryData)); } catch {}
     renderAllViews();
   } catch {
-    showNotice("Offline mode: new entries will save locally and sync later.");
+    // FIX: show the last saved data instead of an empty screen
+    try {
+      const cached = JSON.parse(localStorage.getItem(LAST_SUMMARY_KEY) || "null");
+      if (cached) {
+        summaryData = cached;
+        renderAllViews();
+      }
+    } catch {}
+    showNotice("Offline mode: purana data dikh raha hai. New entries save hongi aur baad mein sync hongi.");
   }
   updateOfflineBadge();
 }
@@ -132,7 +157,7 @@ function renderAllViews() {
     cList.innerHTML = shown.map(c => `
       <div class="list-card" onclick="openCustomerDetail('${esc(c.name)}')">
         <div>
-          <strong>${c.name}</strong>
+          <strong>${escapeHtml(c.name)}</strong>
           <small>${c.pending_balance > 0 ? "Pending balance" : "All cleared"}</small>
           ${c.pending_balance > 0 ? daysChip(c.name) : ""}
         </div>
@@ -154,7 +179,7 @@ function renderAllViews() {
   document.getElementById("topUdhaarList").innerHTML = top.length
     ? top.map(c => `
         <div class="list-card" onclick="openCustomerDetail('${esc(c.name)}')">
-          <div><strong>${c.name}</strong>${daysChip(c.name)}</div>
+          <div><strong>${escapeHtml(c.name)}</strong>${daysChip(c.name)}</div>
           <div style="text-align:right">
             <strong style="color:var(--danger)">${fmt(c.pending_balance)}</strong><br>
             <button class="remind-btn" onclick="remindFromList(event, '${esc(c.name)}')">💬 Remind</button>
@@ -169,12 +194,12 @@ function renderAllViews() {
     hList.innerHTML = summaryData.entries.map(e => `
       <div class="list-card">
         <div>
-          <strong>${e.customer_name}</strong>
-          <small>${e.item} (${e.quantity}) · ${e.payment_mode}</small>
+          <strong>${escapeHtml(e.customer_name)}</strong>
+          <small>${escapeHtml(e.item)} (${escapeHtml(e.quantity)}) · ${escapeHtml(e.payment_mode)}</small>
         </div>
         <div style="text-align:right">
           <strong>${fmt(e.amount)}</strong><br>
-          <span class="badge ${e.status === "Pending" ? "pending" : "paid"}">${e.entry_type}</span>
+          <span class="badge ${e.status === "Pending" ? "pending" : "paid"}">${escapeHtml(e.entry_type)}</span>
           <button class="del-btn" aria-label="Delete" onclick="deleteEntry(${e.id})">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -320,7 +345,7 @@ async function openCustomerDetail(name) {
     ? data.history.map(h => `
         <div class="list-card">
           <div>
-            <strong>${h.item} - ${h.quantity}</strong>
+            <strong>${escapeHtml(h.item)} - ${escapeHtml(h.quantity)}</strong>
             <small>${h.created_at.slice(0, 10)}</small>
           </div>
           <div style="text-align:right">
@@ -409,19 +434,37 @@ function updateOfflineBadge() {
   if (pill) pill.textContent = q.length ? `⏳ ${q.length} sync pending` : "☁️ Sab saved";
 }
 
-async function syncOfflineQueue() {
+// FIX: keep entries that failed, never send the same entry twice
+async function syncOfflineQueue(silent = false) {
+  if (isSyncing) return;
   const q = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
-  if (!q.length) return alert("All entries are already synced.");
-  for (const item of q) {
-    await fetch("/api/ledger/entries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(item)
-    });
+  if (!q.length) {
+    if (silent !== true) alert("All entries are already synced.");
+    return;
   }
-  localStorage.removeItem(OFFLINE_QUEUE_KEY);
+  isSyncing = true;
+  const failed = [];
+  for (const item of q) {
+    try {
+      const res = await fetch("/api/ledger/entries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item)
+      });
+      if (!res.ok) failed.push(item);
+    } catch {
+      failed.push(item);
+    }
+  }
+  if (failed.length) localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(failed));
+  else localStorage.removeItem(OFFLINE_QUEUE_KEY);
+  isSyncing = false;
   await refreshData();
-  alert("Offline entries synced successfully.");
+  if (silent !== true) {
+    alert(failed.length
+      ? `${q.length - failed.length} entries synced, ${failed.length} abhi baaki hain.`
+      : "Offline entries synced successfully.");
+  }
 }
 
 async function resetAllData() {
@@ -568,5 +611,5 @@ function encodeWavBase64(buffers, inRate, outRate) {
   return btoa(bin);
 }
 
-window.addEventListener("online", syncOfflineQueue);
+window.addEventListener("online", () => syncOfflineQueue(true));
 refreshData();
