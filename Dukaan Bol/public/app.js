@@ -555,6 +555,14 @@ function restartVoiceFlow() {
 async function stopVoiceFlow() {
   const inRate = audioCtx ? audioCtx.sampleRate : 44100;
   cleanupAudio();
+
+  // NEW: a recording shorter than half a second has nothing to transcribe
+  const seconds = chunks.reduce((sum, b) => sum + b.length, 0) / inRate;
+  if (seconds < 0.5) {
+    document.getElementById("listenSub").textContent = "Recording bahut chhoti thi. Dobara boliye.";
+    return;
+  }
+
   document.getElementById("listenSub").textContent = "Transcribing with Wispr Flow...";
 
   try {
@@ -575,6 +583,13 @@ async function stopVoiceFlow() {
     if (data.key_not_set) {
       navigate("home");
       showNotice(data.message);
+      return;
+    }
+
+    // NEW: show the real problem (wrong key, timeout, Wispr down...) instead of blaming the voice
+    if (data.error_code || data.error) {
+      navigate("home");
+      showNotice(data.message || data.error);
       return;
     }
 
