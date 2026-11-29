@@ -31,13 +31,31 @@ function esc(name) {
   return escapeHtml(String(name).replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
 }
 
+// FIX: database dates look like "2026-11-29 14:03:05" (UTC). Safari cannot read that,
+// so we turn it into "2026-11-29T14:03:05Z" first.
+function parseDbDate(value) {
+  if (!value) return null;
+  const text = String(value);
+  const d = new Date(text.includes("T") ? text : text.replace(" ", "T") + "Z");
+  return isNaN(d.getTime()) ? null : d;
+}
+
+// Days since the oldest UNPAID udhaar (the server works this out, oldest udhaar is cleared first)
 function daysPending(name) {
-  const list = (summaryData.entries || []).filter(
-    e => e.customer_name === name && e.entry_type === "UDHAAR" && e.status === "Pending"
-  );
-  if (!list.length) return null;
-  const oldest = Math.min(...list.map(e => new Date(e.created_at).getTime()));
-  return Math.max(0, Math.floor((Date.now() - oldest) / 86400000));
+  const customer = (summaryData.customers || []).find(c => c.name === name);
+  let since = customer ? parseDbDate(customer.oldest_pending_at) : null;
+
+  if (!since) {
+    // backup: use the entries list if the server did not send the date
+    const list = (summaryData.entries || []).filter(
+      e => e.customer_name === name && e.entry_type === "UDHAAR" && e.status === "Pending"
+    );
+    if (!list.length) return null;
+    const dates = list.map(e => parseDbDate(e.created_at)).filter(Boolean);
+    if (!dates.length) return null;
+    since = new Date(Math.min(...dates.map(d => d.getTime())));
+  }
+  return Math.max(0, Math.floor((Date.now() - since.getTime()) / 86400000));
 }
 
 function daysChip(name) {
