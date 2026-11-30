@@ -210,6 +210,7 @@ Kiske paise pending hain?
 
 - **Ankit Kumar Raj**
 - **Rahul Hembram**
+- **Shruti Kumari**
 - **Team SORA**
 
 ## Hackathon
