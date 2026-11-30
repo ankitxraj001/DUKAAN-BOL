@@ -116,9 +116,6 @@ Create a `.env` file in the project root:
 PORT=3000
 WISPR_API_KEY=your_wispr_flow_api_key_here
 WISPR_ENDPOINT=https://platform-api.wisprflow.ai/api/v1/dash/api
-
-GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.8-flash
 ```
 
 > The app starts and works even without API keys set—shopkeepers can use **Type Entry** and built-in Q&A immediately.
