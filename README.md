@@ -1,196 +1,102 @@
-# DUKAAN BOL
+# Dukaan Bol
 
-**Dukaan Bol** is a voice-first business assistant for small Indian kirana shopkeepers. It helps them record daily sales, customer credit (udhaar), expenses, and received payments by speaking naturally in Hindi, Telugu, English, or Hinglish.
+**Dukaan Bol** is a voice-first smart business assistant built for small Indian kirana shopkeepers. It helps shopkeepers record daily sales, customer credit (*udhaar*), expenses, and received payments simply by speaking naturally in **Hindi, Telugu, English, Hinglish**, and other Indian languages.
 
-Instead of typing into a complicated app, a shopkeeper can simply say:
+Instead of typing into a complex accounting app, a shopkeeper can simply tap the microphone and say:
+> *"Sharma uncle ko 2 kg chawal diye, 480 rupaye udhaar."*
 
-> “Sharma uncle ko 2 kg chawal diye, 480 rupaye udhaar.”
+Dukaan Bol transcribes the speech via **Wispr Flow**, extracts the structured transaction details, asks for confirmation with voice feedback, saves the entry in a local SQLite ledger, and tracks pending customer balances.
 
-Dukaan Bol understands the entry, asks for confirmation, saves it in a digital ledger, and tracks the pending payment.
+---
 
-## PROBLEM
+## Problem
 
-Small kirana shopkeepers often maintain sales and customer credit in paper notebooks. This can lead to:
+Small kirana shopkeepers frequently track daily sales and customer credit in paper notebooks, leading to:
+- Missed sales and *udhaar* entries during rush hours
+- Manual calculation mistakes
+- Forgotten customer dues and delayed follow-ups
+- Time-consuming end-of-day cash/UPI tallying
+- Difficulty separating Cash, UPI, and *Udhaar* records
 
-- Missed sales entries
-- Calculation mistakes
-- Forgotten customer dues
-- Time-consuming end-of-day accounting
-- Difficulty tracking cash, UPI, and udhaar separately
+## Solution
 
-Dukaan Bol solves this by turning natural voice input into a structured digital ledger.
+Dukaan Bol turns natural spoken commands into a structured digital khata and daily business dashboard:
+- **Voice-First Recording:** Record **Sales**, **Udhaar (Credit)**, **Expenses**, and **Payments Received** in seconds
+- **Confirmation Before Saving:** Displays and speaks back the extracted entry (*"Sharma uncle ko 2 kg chawal, 480 rupaye udhaar. Sahi hai?"*) with quick Edit and Undo options
+- **Customer Khata & Aging:** Tracks per-customer pending dues, days pending, and payment history
+- **WhatsApp Reminders & Templates:** Draft and send customized payment reminders directly via WhatsApp (`wa.me`)
+- **Shop & Payment Reminders:** Built-in due-date reminder manager inside the **More** settings modal
+- **Ask Anything & Reports:** Ask natural questions (*"Aaj kitna bikri hua?"*, *"Kiske paise pending hain?"*) and view Today, Weekly, Monthly, and All-Time reports
+- **Offline-Safe Queue:** Saves entries locally when offline and auto-syncs once connectivity returns
 
-## SOLUTION
+---
 
-Dukaan Bol lets a shopkeeper speak naturally and instantly record business transactions.
+## Example Voice Flow
 
-The app supports:
+1. The shopkeeper taps the microphone on the Home screen.
+2. The shopkeeper speaks: *"Sharma uncle ko 2 kg chawal diye, 480 rupaye udhaar."*
+3. The frontend captures **16 kHz WAV audio** with a live frequency visualizer and sends it to `/api/voice/transcribe` (powered by **Wispr Flow**).
+4. Dukaan Bol extracts:
+   - **Entry Type:** `UDHAAR`
+   - **Customer:** `Sharma uncle`
+   - **Item:** `Chawal`
+   - **Quantity:** `2 kg`
+   - **Amount:** `₹480`
+   - **Payment Mode:** `Udhaar`
+   - **Status:** `Pending`
+5. Dukaan Bol confirms aloud: *"Sharma uncle ko 2 kg chawal, 480 rupaye udhaar. Sahi hai?"*
+6. Upon confirmation, the entry is stored in SQLite (`database/dukaan.db`) and Sharma uncle's pending balance is updated.
 
-- Sales entries
-- Customer credit / udhaar entries
-- Expense entries
-- Payment received updates
-- Voice questions about daily sales and pending dues
-- Daily business summary
-
-### Example voice flow
-
-1. The shopkeeper taps the microphone.
-2. The shopkeeper says: “Sharma uncle ko 2 kg chawal diye, 480 rupaye udhaar.”
-3. Dukaan Bol extracts:
-   - Customer: Sharma uncle
-   - Item: Chawal
-   - Quantity: 2 kg
-   - Amount: ₹480
-   - Payment type: Udhaar
-   - Status: Pending
-4. The app asks: “Sharma uncle ko 2 kg chawal, 480 rupaye udhaar. Sahi hai?”
-5. The shopkeeper confirms.
-6. The app saves the entry and updates Sharma uncle’s pending balance.
+---
 
 ## Features
 
-- Voice-first transaction recording
-- Support for Hindi, Telugu, English, and Hinglish
-- Confirmation before saving an entry
-- Digital sales ledger
-- Customer credit tracking
-- Pending payment tracking
-- Expense recording
-- Payment received updates
-- Daily sales summary
-- Simple mobile-friendly interface
+- **Wispr Flow Voice Transcription:** 16 kHz mono PCM WAV recording with custom shop dictionary context (`udhaar`, `rupaye`, `chawal`, `aata`, and saved customer names)
+- **Multilingual UI & Spoken Language Controls:** Switch app interface language (`Hinglish`, `हिंदी`, `English`) and voice recognition/TTS language (`Hindi`, `Hinglish/Mix`, `English`, `Telugu`, `Bengali`, `Marathi`, `Tamil`, `Gujarati`)
+- **Interactive More Menu Windows:**
+  - **Language Settings:** Configure app UI language and voice/TTS language
+  - **WhatsApp Khata & Reminders:** Select pending customers, customize message templates (`{name}`, `{amount}`, `{shop}`), and launch WhatsApp
+  - **Payment & Shop Reminders:** Create, track, complete, and delete due-date reminders
+  - **Backup & Offline Sync:** View queued offline entries and trigger manual sync
+  - **Reset All Shop Data:** Two-step `RESET` confirmation modal to clear ledger entries, balances, and local cache
+- **Natural Speech Feedback (TTS):** Converts Hinglish prompts and currency figures into clear Hindi Devanagari pronunciation for browser speech synthesis
+
+---
 
 ## Tech Stack
 
 | Layer | Technology |
-|---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Voice input | Browser Web Speech API |
-| Backend | Python FastAPI |
-| Database | SQLite |
-| AI extraction | Rule-based extraction / optional LLM API |
-| Deployment | Docker Compose |
+| :--- | :--- |
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript (Web Audio API 16 kHz WAV encoder + Web Speech Synthesis TTS) |
+| **Voice Transcription** | Wispr Flow REST API (`WISPR_ENDPOINT` / `WISPR_API_KEY`) |
+| **Backend** | Node.js, Express.js |
+| **Database** | SQLite (`database/dukaan.db`) |
+| **Intent & Entity Parsing** | Rule-based multilingual parser (`backend/parser.js`) |
+| **Deployment** | Docker & Docker Compose |
+
+---
 
 ## Project Structure
 
 ```text
-dukaan-bol/
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
+Dukaan Bol/
 ├── backend/
-│   ├── main.py
-│   ├── database.py
-│   ├── ai.py
-│   ├── requirements.txt
-│   └── Dockerfile
-├── .env.example
-├── .gitignore
-├── README.md
-└── compose.yaml
-```
-
-## How to Run
-
-### 1. Clone the repository
-
-```bash
-git clone [https://github.com/your-username/dukaan-bol.git](https://github.com/your-username/dukaan-bol.git)
-cd dukaan-bol
-```
-
-### 2. Create environment file
-
-Copy `.env.example` and create a `.env` file:
-
-```bash
-cp .env.example .env
-```
-
-Add your API key if required:
-
-```env
-OPENAI_API_KEY=your_api_key_here
-```
-
-The app should still start and show its main screen even if no API key is set.
-
-### 3. Start with Docker Compose
-
-```bash
-docker compose up
-```
-
-Then open:
-
-```text
-http://localhost:8000
-```
-
-## API Endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/extract` | Converts spoken text into structured transaction data |
-| POST | `/save-entry` | Saves a confirmed sale, udhaar, expense, or payment |
-| GET | `/today-summary` | Returns today’s sales, cash, UPI, and pending udhaar |
-| GET | `/customers` | Returns customer pending balances |
-| POST | `/mark-paid` | Marks a customer payment as received |
-
-## Voice Commands
-
-You can try commands such as:
-
-```text
-Sharma uncle ko 2 kg chawal diye, 480 rupaye udhaar.
-```
-
-```text
-Do kilo aata, 120 rupaye, cash.
-```
-
-```text
-Aaj kitna bikri hua?
-```
-
-```text
-Kiske paise pending hain?
-```
-
-```text
-Sharma uncle ne 480 rupaye de diye.
-```
-
-```text
-Aaj ka summary sunao.
-```
-
-## Error Handling
-
-Dukaan Bol is designed for real shop conditions.
-
-- If speech is unclear, it asks the user to repeat.
-- If an amount is uncertain, it asks for confirmation.
-- If customer details are missing, it asks a follow-up question.
-- If there is no internet, entries are saved locally and synced later.
-- Customer data is private and is not shared without user confirmation.
-
-## Future Improvements
-
-- Better Telugu and Hindi accent support
-- Offline-first voice recognition
-- WhatsApp payment reminders
-- Inventory low-stock alerts
-- Multi-user access for shop staff
-- Advanced business reports
-
-## Team
-
-- Ankit Kumar Raj
-- Team SORA
-
-## Hackathon
-
-Built for **India Runs on Voice — Scaler × Wispr Flow Hackathon**.
+│   ├── routes/
+│   │   ├── ledger.js        # Summary, entries, customers, reports, Q&A, reset APIs
+│   │   └── voice.js         # /api/voice/transcribe & /api/voice/parse routes
+│   ├── db.js                # SQLite database initialization & schema
+│   ├── parser.js            # Multilingual transaction & query intent parser
+│   ├── parser.test.js       # Parser unit tests
+│   ├── server.js            # Express server & static frontend hosting
+│   └── wispr.js             # Wispr Flow REST API client
+├── public/
+│   ├── index.html           # Mobile-first shopkeeper UI & modal windows
+│   ├── style.css            # Responsive styling & modal sheets
+│   └── app.js               # Audio capture, TTS, offline queue, UI & modals
+├── database/
+│   └── dukaan.db            # SQLite database file (created/persisted at runtime)
+├── .env                     # Environment variables (Wispr Flow key & endpoint)
+├── check-key.js             # Utility script to verify API key configuration
+├── Dockerfile               # Node.js 24 container build
+├── docker-compose.yml       # Docker Compose service configuration
+└── package.json
