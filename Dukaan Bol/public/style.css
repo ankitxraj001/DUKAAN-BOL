@@ -349,7 +349,7 @@ body {
   color: #fff;
   padding-bottom: 0;
 }
-.listen-top { padding: 16px 18px; }
+.listen-top { padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; }
 .listen-center {
   flex: 1;
   display: flex;
@@ -790,6 +790,7 @@ body {
   gap: 12px;
   border: 1px solid var(--border);
   margin-bottom: 14px;
+  cursor: pointer;
 }
 .store-thumb {
   width: 52px;
@@ -814,7 +815,9 @@ body {
   gap: 12px;
   text-align: left;
   cursor: pointer;
+  transition: background 0.14s;
 }
+.menu-item:hover { background: #fcfaf5; }
 .menu-item:last-child { border-bottom: none; }
 .m-ic {
   width: 36px;
@@ -914,4 +917,270 @@ body {
   font-size: 0.88rem;
   margin-bottom: 10px;
   outline: none;
+}
+
+/* ==================== WEEKLY / MONTHLY REPORT ==================== */
+.report-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.report-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; }
+.report-tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+.report-tab {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--text);
+  padding: 9px 6px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.report-tab.active { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
+.report-label { color: var(--muted); font-size: 0.8rem; margin-bottom: 8px; }
+.report-sub { margin: 14px 0 6px; font-size: 0.9rem; font-weight: 800; }
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.report-row:last-child { border-bottom: none; }
+.report-row span { color: var(--muted); }
+.report-empty { color: var(--muted); font-size: 0.85rem; padding: 6px 0; }
+
+/* ==================== INTERFACE & SPOKEN LANGUAGE SELECTORS ==================== */
+.ui-lang-pill {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.ui-lang-pill select {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+.ui-lang-pill select option {
+  color: #18231e;
+  background: #ffffff;
+}
+
+.speak-lang-pill {
+  border-color: rgba(20, 128, 77, 0.35);
+  background: #f0fdf4;
+}
+.speak-prefix {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.listen-lang-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+.listen-lang-pill select {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  outline: none;
+  cursor: pointer;
+}
+.listen-lang-pill select option {
+  color: #18231e;
+  background: #ffffff;
+}
+
+/* ==================== POPUP WINDOW (MODAL) ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 22, 15, 0.68);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+.modal-backdrop.open {
+  display: flex;
+  animation: screenIn 0.18s ease-out;
+}
+.modal-card {
+  width: 100%;
+  max-width: 388px;
+  max-height: 85vh;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  background: linear-gradient(135deg, #094f2e, #0f6e41);
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+.modal-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.modal-body {
+  padding: 15px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.modal-footer {
+  padding: 12px 16px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+.m-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.m-field label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.m-field input,
+.m-field select,
+.m-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  outline: none;
+}
+.m-field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+.m-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.m-toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green-mid);
+  cursor: pointer;
+}
+.m-reminder-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.m-reminder-item.is-due {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+.m-reminder-item.is-done strong {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+.m-mini-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+.m-mini-btn.danger {
+  background: #fee2e2;
+  color: var(--danger);
+}
+.btn-danger {
+  flex: 1;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.m-feedback {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  min-height: 16px;
+}
+.m-feedback.error {
+  color: var(--danger);
 }

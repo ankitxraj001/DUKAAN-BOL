@@ -5,7 +5,8 @@ services:
       - "3000:3000"
     environment:
       - PORT=3000
-      - WISPR_API_KEY=${WISPR_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
     volumes:
       - ./database:/app/database
     restart: unless-stopped
